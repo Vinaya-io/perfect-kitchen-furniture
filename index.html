@@ -214,7 +214,7 @@
                     Create a welcoming living space with
                     elegant sofas and thoughtfully designed furniture.
                 </p>
-                <a href="https://wa.me/91YOURNUMBER?text=I%20am%20interested%20in%20premium%20sofas."
+                <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20premium%20sofas."
                    target="_blank">
                     EXPLORE COLLECTION →
                 </a>
@@ -233,7 +233,7 @@
                     Bring comfort and sophistication together
                     with beautifully designed beds and bedroom furniture.
                 </p>
-                <a href="https://wa.me/91YOURNUMBER?text=I%20am%20interested%20in%20luxury%20beds."
+                <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20luxury%20beds."
                    target="_blank">
                     EXPLORE COLLECTION →
                 </a>
@@ -252,7 +252,7 @@
                     Make organisation beautiful with
                     modern wardrobes and smart storage designs.
                 </p>
-                <a href="https://wa.me/91YOURNUMBER?text=I%20am%20interested%20in%20modern%20wardrobes."
+                <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20modern%20wardrobes."
                    target="_blank">
                     EXPLORE COLLECTION →
                 </a>
@@ -274,12 +274,65 @@
     </p>
 </section>
 
+
 <section class="contact" id="contact">
-    <p class="tagline">LET'S CREATE SOMETHING BEAUTIFUL</p>
-    <h2>Design Your Dream Space</h2>
-    <p>Have a furniture requirement? Get in touch with us.</p>
-    <a href="https://wa.me/+917875908260" class="btn">CONTACT US ON WHATSAPP</a>
+
+    <div class="contact-heading">
+        <p class="tagline">LET'S CREATE SOMETHING BEAUTIFUL</p>
+        <h2>Design Your Dream Space</h2>
+        <p>Tell us what you are looking for. Our team will be happy to assist you.</p>
+    </div>
+
+    <form id="enquiry-form" class="enquiry-form">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="customer-name">Your Name</label>
+                <input type="text" id="customer-name"
+                    placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customer-phone">Phone Number</label>
+                <input type="tel" id="customer-phone"
+                    placeholder="Enter your phone number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="product-category">Interested In</label>
+            <select id="product-category" required>
+                <option value="">Select a category</option>
+                <option>Modular Kitchens</option>
+                <option>Kitchen Trolleys</option>
+                <option>Premium Sofas</option>
+                <option>Luxury Beds</option>
+                <option>Modern Wardrobes</option>
+                <option>Storage Containers</option>
+                <option>Other Furniture</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="customer-message">Your Requirements</label>
+            <textarea id="customer-message"
+                placeholder="Tell us about your furniture requirements..."
+                rows="5" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            SEND ENQUIRY ON WHATSAPP →
+        </button>
+
+        <p class="form-note">
+            Your enquiry will open in WhatsApp for you to send.
+        </p>
+
+    </form>
+
 </section>
+
 </main>
 
 <footer>

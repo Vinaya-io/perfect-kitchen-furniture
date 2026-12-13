@@ -121,3 +121,40 @@ if (prevButton) {
         startHeroSlider();
     });
 }
+
+/* CUSTOMER ENQUIRY FORM */
+
+const enquiryForm = document.getElementById("enquiry-form");
+
+if (enquiryForm) {
+    enquiryForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("customer-name").value.trim();
+        const phone = document.getElementById("customer-phone").value.trim();
+        const category = document.getElementById("product-category").value;
+        const message = document.getElementById("customer-message").value.trim();
+
+        // Replace with your WhatsApp number
+        const whatsappNumber = "9178759908260;
+
+        if (!/^[0-9]{10}$/.test(phone)) {
+            alert("Please enter a valid 10-digit phone number.");
+            return;
+        }
+
+        const enquiryMessage =
+            `Hello Perfect Kitchens Trolly & Furniture!
+
+Name: ${name}
+Phone: ${phone}
+Interested In: ${category}
+
+Requirements: ${message}`;
+
+        const whatsappURL =
+            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(enquiryMessage)}`;
+
+        window.open(whatsappURL, "_blank");
+    });
+}

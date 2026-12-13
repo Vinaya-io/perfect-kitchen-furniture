@@ -136,7 +136,7 @@ if (enquiryForm) {
         const message = document.getElementById("customer-message").value.trim();
 
         // Replace with your WhatsApp number
-        const whatsappNumber = "9178759908260;
+        const whatsappNumber = "917875908260;
 
         if (!/^[0-9]{10}$/.test(phone)) {
             alert("Please enter a valid 10-digit phone number.");
@@ -152,9 +152,7 @@ Interested In: ${category}
 
 Requirements: ${message}`;
 
-        const whatsappURL =
-            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(enquiryMessage)}`;
-
+       const whatsappNumber = "917875908260";
         window.open(whatsappURL, "_blank");
     });
 }

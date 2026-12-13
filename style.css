@@ -108,6 +108,32 @@ nav a:hover {
 
 /* HERO SECTION */
 
+/* HERO TEXT - ORIGINAL SIZES */
+
+
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 75px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+    font-weight: normal;
+}
+
+.hero-content > p:not(.tagline) {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.btn {
+    padding: 15px 30px;
+}
+
+
 .hero {
     min-height: 82vh;
     display: flex;
@@ -131,13 +157,11 @@ nav a:hover {
 }
 
 .tagline {
-    color: #d7b58a;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
     letter-spacing: 4px;
-    margin-bottom: 22px;
+    font-size: 12px;
+    margin-bottom: 20px;
+    color: #b38a65;
 }
-
 .hero h1 {
     font-size: clamp(42px, 6vw, 78px);
     line-height: 1.1;

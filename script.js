@@ -5,6 +5,7 @@ const products = document.querySelectorAll(".product");
 // Add interactive 3D tilt effect
 products.forEach((product) => {
 
+
     
     product.addEventListener("mousemove", (event) => {
 

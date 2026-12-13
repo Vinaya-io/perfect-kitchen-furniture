@@ -422,3 +422,119 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =================================
+   PREMIUM MOVING HERO SLIDER
+================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #30241d;
+}
+
+.hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.06);
+    transition: opacity 1.2s ease, transform 6s ease;
+}
+
+.hero-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(35, 25, 18, 0.82),
+        rgba(35, 25, 18, 0.15)
+    );
+}
+
+.hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* SLIDER PHOTOGRAPHS */
+
+.slide-one {
+    background-image: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800");
+}
+
+.slide-two {
+    background-image: url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800");
+}
+
+.slide-three {
+    background-image: url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1800");
+}
+
+/* HERO TEXT ABOVE IMAGES */
+
+.hero-content,
+.hero-note {
+    position: relative;
+    z-index: 2;
+}
+
+/* SLIDER CONTROLS */
+
+.hero-controls {
+    position: absolute;
+    right: 8%;
+    bottom: 35px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.hero-controls button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero-controls button:hover {
+    background: #b89568;
+    border-color: #b89568;
+}
+
+#hero-counter {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE SLIDER */
+
+@media (max-width: 600px) {
+    .hero-controls {
+        right: 7%;
+        bottom: 20px;
+    }
+
+    .hero-controls button {
+        width: 36px;
+        height: 36px;
+    }
+}
+

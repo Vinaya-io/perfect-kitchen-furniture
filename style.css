@@ -538,3 +538,24 @@ footer {
     }
 }
 
+/* PRODUCT WHATSAPP ENQUIRY BUTTON */
+
+.product-enquiry {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 11px 20px;
+    background: #533a2b;
+    color: #fff;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.product-enquiry:hover {
+    background: #b89568;
+    transform: translateY(-3px);
+}
+
+

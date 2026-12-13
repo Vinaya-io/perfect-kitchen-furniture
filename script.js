@@ -35,42 +35,32 @@ products.forEach((product) => {
 
 });
 
+
 // Scroll reveal animation
 const observer = new IntersectionObserver((entries) => {
-
     entries.forEach((entry) => {
-
         if (entry.isIntersecting) {
             entry.target.classList.add("visible");
             observer.unobserve(entry.target);
         }
-
     });
+}, { threshold: 0.15 });
 
-}, {
-    threshold: 0.15
-});
-
-// Observe sections
-document.querySelectorAll("section:not(.hero), .product, .gallery-item, .exclusive-item").forEach((section) => { {
-
+document.querySelectorAll(
+    "section:not(.hero), .product, .gallery-item, .exclusive-item"
+).forEach((section) => {
     section.classList.add("reveal");
     observer.observe(section);
-
 });
 
-// Current year in footer
+// Footer year
 const footer = document.querySelector("footer");
-
 if (footer) {
     footer.innerHTML =
         `<p>© ${new Date().getFullYear()} Perfect Kitchens Trolly & Furniture</p>`;
 }
 
-/* =================================
-   AUTOMATIC HERO IMAGE SLIDER
-================================= */
-
+// Hero image slider
 const heroSlides = document.querySelectorAll(".hero-slide");
 const heroCounter = document.getElementById("hero-counter");
 const nextButton = document.getElementById("hero-next");
@@ -96,7 +86,6 @@ function showHeroSlide(index) {
 
 function startHeroSlider() {
     clearInterval(heroTimer);
-
     heroTimer = setInterval(() => {
         showHeroSlide(currentSlide + 1);
     }, 5000);
@@ -121,8 +110,7 @@ if (prevButton) {
     });
 }
 
-/* CUSTOMER ENQUIRY FORM */
-
+// Customer enquiry form
 const enquiryForm = document.getElementById("enquiry-form");
 
 if (enquiryForm) {
@@ -134,8 +122,7 @@ if (enquiryForm) {
         const category = document.getElementById("product-category").value;
         const message = document.getElementById("customer-message").value.trim();
 
-        // Replace with your WhatsApp number
-        const whatsappNumber = "917875908260;
+        const whatsappNumber = "917875908260";
 
         if (!/^[0-9]{10}$/.test(phone)) {
             alert("Please enter a valid 10-digit phone number.");
@@ -151,7 +138,9 @@ Interested In: ${category}
 
 Requirements: ${message}`;
 
-       const whatsappNumber = "917875908260";
+        const whatsappURL =
+            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(enquiryMessage)}`;
+
         window.open(whatsappURL, "_blank");
     });
 }

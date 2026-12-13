@@ -228,3 +228,34 @@ footer {
         font-size: 30px;
     }
 }
+
+/* 3D PRODUCT EXPERIENCE */
+.product {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: box-shadow 0.4s ease;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+

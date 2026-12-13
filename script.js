@@ -51,9 +51,7 @@ const observer = new IntersectionObserver((entries) => {
 });
 
 // Observe sections
-document.querySelectorAll(
-    ".collections, .about, .contact"
-).forEach((section) => {
+document.querySelectorAll("section:not(.hero), .product, .gallery-item, .exclusive-item").forEach((section) => { {
 
     section.classList.add("reveal");
     observer.observe(section);

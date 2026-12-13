@@ -649,5 +649,157 @@ footer {
     }
 }
 
+/* =================================
+   EXCLUSIVE FURNITURE COLLECTION
+================================= */
+
+.exclusive-collection {
+    padding: 110px 9%;
+    background: #f8f5ef;
+}
+
+.exclusive-heading {
+    max-width: 700px;
+    margin: 0 auto 75px;
+    text-align: center;
+}
+
+.exclusive-heading h2 {
+    color: #39291f;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: normal;
+    margin: 18px 0;
+}
+
+.exclusive-heading > p:last-child {
+    color: #817366;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.exclusive-list {
+    display: flex;
+    flex-direction: column;
+    gap: 65px;
+}
+
+.exclusive-item {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    background: #eee5d8;
+    min-height: 390px;
+    overflow: hidden;
+}
+
+.exclusive-item.reverse {
+    grid-template-columns: 0.8fr 1.2fr;
+}
+
+.exclusive-item.reverse .exclusive-image {
+    order: 2;
+}
+
+.exclusive-image {
+    min-height: 390px;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.7s ease;
+}
+
+.exclusive-item:hover .exclusive-image {
+    transform: scale(1.035);
+}
+
+.living-image {
+    background-image: url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200");
+}
+
+.bedroom-image {
+    background-image: url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200");
+}
+
+.wardrobe-image {
+    background-image: url("https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=1200");
+}
+
+.exclusive-content {
+    padding: 45px;
+}
+
+.exclusive-content span {
+    color: #a17b54;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.exclusive-content h3 {
+    color: #39291f;
+    font-size: 32px;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+.exclusive-content p {
+    color: #817366;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.exclusive-content a {
+    display: inline-block;
+    color: #533a2b;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #b89568;
+    transition: 0.3s;
+}
+
+.exclusive-content a:hover {
+    color: #b89568;
+    letter-spacing: 2px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 700px) {
+    .exclusive-collection {
+        padding: 75px 6%;
+    }
+
+    .exclusive-list {
+        gap: 35px;
+    }
+
+    .exclusive-item,
+    .exclusive-item.reverse {
+        grid-template-columns: 1fr;
+    }
+
+    .exclusive-item.reverse .exclusive-image {
+        order: 0;
+    }
+
+    .exclusive-image {
+        min-height: 270px;
+    }
+
+    .exclusive-content {
+        padding: 30px 25px;
+    }
+
+    .exclusive-content h3 {
+        font-size: 27px;
+    }
+}
+
 
 

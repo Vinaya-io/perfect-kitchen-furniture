@@ -67,3 +67,57 @@ if (footer) {
     footer.innerHTML =
         `<p>© ${new Date().getFullYear()} Perfect Kitchens Trolly & Furniture</p>`;
 }
+
+/* =================================
+   AUTOMATIC HERO IMAGE SLIDER
+================================= */
+
+const heroSlides = document.querySelectorAll(".hero-slide");
+const heroCounter = document.getElementById("hero-counter");
+const nextButton = document.getElementById("hero-next");
+const prevButton = document.getElementById("hero-prev");
+
+let currentSlide = 0;
+let heroTimer;
+
+function showHeroSlide(index) {
+    if (heroSlides.length === 0) return;
+
+    currentSlide = (index + heroSlides.length) % heroSlides.length;
+
+    heroSlides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === currentSlide);
+    });
+
+    if (heroCounter) {
+        heroCounter.textContent =
+            `0${currentSlide + 1} / 0${heroSlides.length}`;
+    }
+}
+
+function startHeroSlider() {
+    clearInterval(heroTimer);
+
+    heroTimer = setInterval(() => {
+        showHeroSlide(currentSlide + 1);
+    }, 5000);
+}
+
+if (heroSlides.length > 0) {
+    showHeroSlide(0);
+    startHeroSlider();
+}
+
+if (nextButton) {
+    nextButton.addEventListener("click", () => {
+        showHeroSlide(currentSlide + 1);
+        startHeroSlider();
+    });
+}
+
+if (prevButton) {
+    prevButton.addEventListener("click", () => {
+        showHeroSlide(currentSlide - 1);
+        startHeroSlider();
+    });
+}

@@ -1001,3 +1001,28 @@ button,
     }
 }
 
+.kitchen-explore {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 18px;
+    border: 1px solid #b89568;
+    color: white;
+    text-decoration: none;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 1.5px;
+    transition: all 0.35s ease;
+}
+
+.kitchen-explore:hover {
+    background: #b89568;
+    color: #39291f;
+    transform: translateY(-3px);
+}
+
+.gallery-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+

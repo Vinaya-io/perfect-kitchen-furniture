@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,16 +11,16 @@
 
     <style>
         .gallery-hero {
-            padding: 100px 8%;
+            padding: 110px 8%;
             text-align: center;
             background: var(--beige);
         }
 
         .gallery-hero h1 {
-            font-size: clamp(36px, 5vw, 58px);
+            font-size: clamp(36px, 5vw, 62px);
             font-weight: normal;
             color: var(--brown);
-            margin-bottom: 20px;
+            margin: 15px 0 20px;
         }
 
         .gallery-hero p {
@@ -29,69 +30,180 @@
         }
 
         .wardrobe-products {
-            padding: 80px 8%;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
+            padding: 35px 8% 90px;
         }
 
         .wardrobe-card {
-            background: white;
-            overflow: hidden;
-            box-shadow: 0 8px 25px #39291f10;
-            animation: fadeUp 1s ease both;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 7%;
+            margin: 65px 0 110px;
         }
 
-        .wardrobe-card img {
+        .wardrobe-card.reverse {
+            grid-template-columns: 0.8fr 1.2fr;
+        }
+
+        .wardrobe-card.reverse .image-wrap {
+            order: 2;
+        }
+
+        .wardrobe-card.reverse .wardrobe-info {
+            order: 1;
+        }
+
+        .image-wrap {
+            height: clamp(350px, 48vw, 620px);
+            overflow: hidden;
+            background: var(--beige);
+            position: relative;
+        }
+
+        .image-wrap img {
             width: 100%;
-            height: 300px;
+            height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.8s ease;
+            transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
         }
 
-        .wardrobe-card:hover img {
-            transform: scale(1.08);
+        .wardrobe-card:hover .image-wrap img {
+            transform: scale(1.06);
         }
 
-        .wardrobe-card h2 {
-            font-size: 23px;
-            font-weight: normal;
-            color: var(--brown);
-            padding: 22px 20px 10px;
+        .wardrobe-info {
+            padding: 25px 0;
         }
 
-        .wardrobe-card p {
-            font-family: Arial, sans-serif;
-            color: var(--muted);
-            font-size: 13px;
-            padding: 0 20px 20px;
-        }
-
-        .wardrobe-card a {
-            display: inline-block;
-            margin: 0 20px 25px;
+        .collection-number {
+            display: block;
             color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 4px;
+            margin-bottom: 28px;
+        }
+
+        .wardrobe-info .eyebrow {
+            color: var(--gold);
+            font: 11px Arial, sans-serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .wardrobe-info h2 {
+            color: var(--brown);
+            font-size: clamp(27px, 3.2vw, 43px);
+            font-weight: normal;
+            line-height: 1.25;
+            margin: 18px 0;
+        }
+
+        .wardrobe-info p {
+            color: var(--muted);
+            font: 14px/2 Arial, sans-serif;
+            max-width: 420px;
+            margin-bottom: 30px;
+        }
+
+        .gold-line {
+            width: 55px;
+            height: 1px;
+            background: var(--gold);
+            margin-bottom: 28px;
+        }
+
+        .enquire-link {
+            display: inline-block;
+            padding: 14px 22px;
+            border: 1px solid var(--gold);
+            color: var(--brown);
             text-decoration: none;
-            font: 12px Arial, sans-serif;
-            letter-spacing: 1px;
+            font: 11px Arial, sans-serif;
+            letter-spacing: 1.5px;
+            transition: background .35s ease, color .35s ease,
+                        transform .35s ease;
+        }
+
+        .enquire-link:hover {
+            background: var(--brown);
+            color: white;
+            border-color: var(--brown);
+            transform: translateY(-3px);
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(55px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .back-home {
             text-align: center;
-            padding: 0 20px 70px;
+            padding: 10px 20px 85px;
         }
 
-        @media(max-width: 800px) {
-            .wardrobe-products {
-                grid-template-columns: repeat(2, 1fr);
+        footer {
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            .wardrobe-card,
+            .wardrobe-card.reverse {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                margin: 50px 0 85px;
+            }
+
+            .wardrobe-card.reverse .image-wrap,
+            .wardrobe-card.reverse .wardrobe-info {
+                order: initial;
+            }
+
+            .image-wrap {
+                height: 430px;
+            }
+
+            .wardrobe-info {
+                padding: 10px 5px;
             }
         }
 
-        @media(max-width: 550px) {
+        @media (max-width: 550px) {
+            .gallery-hero {
+                padding: 75px 7%;
+            }
+
             .wardrobe-products {
-                grid-template-columns: 1fr;
-                padding: 50px 7%;
+                padding: 20px 7% 55px;
+            }
+
+            .image-wrap {
+                height: 340px;
+            }
+
+            .wardrobe-card,
+            .wardrobe-card.reverse {
+                margin: 40px 0 65px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .image-wrap img,
+            .enquire-link {
+                transition: none;
             }
         }
     </style>
@@ -126,25 +238,100 @@
 
 <main class="wardrobe-products">
 
-    <article class="wardrobe-card">
-        <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=900" alt="Modern wardrobe design">
-        <h2>Modern Wardrobes</h2>
-        <p>Elegant storage for modern homes.</p>
-        <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20modern%20wardrobes." target="_blank">ENQUIRE ON WHATSAPP →</a>
+    <!-- 01 -->
+    <article class="wardrobe-card reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=1400"
+                 alt="Modern wardrobe design" loading="lazy">
+        </div>
+        <div class="wardrobe-info">
+            <span class="collection-number">01 / 06</span>
+            <span class="eyebrow">Modern Collection</span>
+            <h2>Modern Wardrobes</h2>
+            <div class="gold-line"></div>
+            <p>Discover elegant wardrobe designs that bring a clean, contemporary look and practical storage to your bedroom.</p>
+            <a class="enquire-link" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20modern%20wardrobes." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
     </article>
 
-    <article class="wardrobe-card">
-        <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=900" alt="Luxury wardrobe interior">
-        <h2>Luxury Storage Designs</h2>
-        <p>Beautiful organisation with premium style.</p>
-        <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20luxury%20storage%20designs." target="_blank">ENQUIRE ON WHATSAPP →</a>
+    <!-- 02 -->
+    <article class="wardrobe-card reverse reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=1400"
+                 alt="Luxury wardrobe interior" loading="lazy">
+        </div>
+        <div class="wardrobe-info">
+            <span class="collection-number">02 / 06</span>
+            <span class="eyebrow">Luxury Collection</span>
+            <h2>Luxury Storage Designs</h2>
+            <div class="gold-line"></div>
+            <p>Give your interiors a refined appearance with beautifully planned storage and sophisticated finishes.</p>
+            <a class="enquire-link" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20luxury%20storage%20designs." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
     </article>
 
-    <article class="wardrobe-card">
-        <img src="https://images.unsplash.com/photo-1615874694520-474822394e73?w=900" alt="Elegant bedroom storage">
-        <h2>Contemporary Storage</h2>
-        <p>Smart solutions for organised spaces.</p>
-        <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20contemporary%20storage." target="_blank">ENQUIRE ON WHATSAPP →</a>
+    <!-- 03 -->
+    <article class="wardrobe-card reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1615874694520-474822394e73?w=1400"
+                 alt="Contemporary bedroom storage" loading="lazy">
+        </div>
+        <div class="wardrobe-info">
+            <span class="collection-number">03 / 06</span>
+            <span class="eyebrow">Contemporary Collection</span>
+            <h2>Contemporary Storage</h2>
+            <div class="gold-line"></div>
+            <p>Make everyday organisation simple with practical storage ideas designed to complement modern living spaces.</p>
+            <a class="enquire-link" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20contemporary%20storage." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="wardrobe-card reverse reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1400"
+                 alt="Sliding wardrobe and bedroom interior" loading="lazy">
+        </div>
+        <div class="wardrobe-info">
+            <span class="collection-number">04 / 06</span>
+            <span class="eyebrow">Space-Saving Collection</span>
+            <h2>Sliding Door Wardrobes</h2>
+            <div class="gold-line"></div>
+            <p>Explore sleek wardrobe concepts that make efficient use of bedroom space while maintaining a graceful appearance.</p>
+            <a class="enquire-link" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20sliding%20door%20wardrobes." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="wardrobe-card reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1400"
+                 alt="Premium bedroom interior and storage" loading="lazy">
+        </div>
+        <div class="wardrobe-info">
+            <span class="collection-number">05 / 06</span>
+            <span class="eyebrow">Premium Collection</span>
+            <h2>Premium Bedroom Storage</h2>
+            <div class="gold-line"></div>
+            <p>Bring together thoughtful storage and elegant interior details for a bedroom that feels organised and welcoming.</p>
+            <a class="enquire-link" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20premium%20bedroom%20storage." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
+    </article>
+
+    <!-- 06 -->
+    <article class="wardrobe-card reverse reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400"
+                 alt="Elegant complete home interior" loading="lazy">
+        </div>
+        <div class="wardrobe-info">
+            <span class="collection-number">06 / 06</span>
+            <span class="eyebrow">Signature Collection</span>
+            <h2>Complete Wardrobe Interiors</h2>
+            <div class="gold-line"></div>
+            <p>Explore coordinated wardrobe concepts that bring together beautiful finishes, useful storage and a cohesive interior style.</p>
+            <a class="enquire-link" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20complete%20wardrobe%20interiors." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
     </article>
 
 </main>
@@ -158,6 +345,26 @@
     <small>© 2026 All Rights Reserved.</small>
 </footer>
 
+<script>
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealItems.forEach(item => observer.observe(item));
+    } else {
+        revealItems.forEach(item => item.classList.add("visible"));
+    }
+</script>
+
 </body>
 </html>
-

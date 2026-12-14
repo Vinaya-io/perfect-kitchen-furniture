@@ -1044,3 +1044,14 @@ button,
     position: relative;
     z-index: 5;
 }
+.kitchen-gallery .gallery-item::after {
+    pointer-events: none !important;
+}
+
+.kitchen-gallery .kitchen-explore {
+    position: relative !important;
+    z-index: 9999 !important;
+    display: inline-block !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}

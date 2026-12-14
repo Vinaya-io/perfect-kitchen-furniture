@@ -1001,15 +1001,19 @@ button,
     }
 }
 
+
 .kitchen-explore {
     display: inline-block;
-    margin-top: 18px;
+    position: relative;
+    z-index: 5;
+    margin: 18px 0 25px 25px;
     padding: 12px 18px;
     border: 1px solid #b89568;
     color: white;
     text-decoration: none;
     font: 11px Arial, sans-serif;
     letter-spacing: 1.5px;
+    cursor: pointer;
     transition: all 0.35s ease;
 }
 
@@ -1026,3 +1030,17 @@ button,
     align-items: flex-start;
 }
 
+.gallery-item::after {
+    z-index: 1;
+    pointer-events: none;
+}
+
+.gallery-item span {
+    position: relative;
+    z-index: 2;
+}
+
+.gallery-item .kitchen-explore {
+    position: relative;
+    z-index: 5;
+}

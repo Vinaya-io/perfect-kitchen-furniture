@@ -1,106 +1,247 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8f5ef">
-    <title>Luxury Living Room Collection | Perfect Kitchens</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f5ef">
+<title>Luxury Living Room Collection | Perfect Kitchens</title>
+<link rel="stylesheet" href="style.css">
 
-    <style>
-        .gallery-hero {
-            padding: 100px 8%;
-            text-align: center;
-            background: var(--beige);
-        }
+<style>
+* { box-sizing: border-box; }
 
-        .gallery-hero h1 {
-            font-size: clamp(36px, 5vw, 58px);
-            font-weight: normal;
-            color: var(--brown);
-            margin-bottom: 20px;
-        }
+body { overflow-x: hidden; }
 
-        .gallery-hero p {
-            font-family: Arial, sans-serif;
-            color: var(--muted);
-            line-height: 1.8;
-        }
+.gallery-hero {
+    min-height: 55vh;
+    padding: 120px 8% 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg,#f8f5ef,#e9ddce);
+}
 
-        .living-products {
-            padding: 80px 8%;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
-        }
+.gallery-hero .tagline {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font: 11px Arial,sans-serif;
+    margin-bottom: 22px;
+}
 
-        .living-card {
-            background: white;
-            overflow: hidden;
-            box-shadow: 0 8px 25px #39291f10;
-            animation: fadeUp 1s ease both;
-        }
+.gallery-hero h1 {
+    font-size: clamp(40px,6vw,76px);
+    font-weight: normal;
+    color: var(--brown);
+    margin: 0 0 22px;
+}
 
-        .living-card img {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.8s ease;
-        }
+.gallery-hero .intro {
+    max-width: 620px;
+    line-height: 1.9;
+    color: var(--muted);
+    font-family: Arial,sans-serif;
+    font-size: 14px;
+}
 
-        .living-card:hover img {
-            transform: scale(1.08);
-        }
+.gallery-line {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+    margin: 28px auto 0;
+}
 
-        .living-card h2 {
-            font-size: 23px;
-            font-weight: normal;
-            color: var(--brown);
-            padding: 22px 20px 10px;
-        }
+.living-products {
+    padding: 35px 6%;
+    background: #f8f5ef;
+}
 
-        .living-card p {
-            font-family: Arial, sans-serif;
-            color: var(--muted);
-            font-size: 13px;
-            padding: 0 20px 20px;
-        }
+.living-card {
+    position: relative;
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    align-items: center;
+    gap: 6%;
+    margin: 65px 0 100px;
+}
 
-        .living-card a {
-            display: inline-block;
-            margin: 0 20px 25px;
-            color: var(--gold);
-            text-decoration: none;
-            font: 12px Arial, sans-serif;
-            letter-spacing: 1px;
-        }
+.living-card.reverse {
+    grid-template-columns: 0.85fr 1.35fr;
+}
 
-        .back-home {
-            text-align: center;
-            padding: 0 20px 70px;
-        }
+.living-card.reverse .image-wrap {
+    order: 2;
+}
 
-        @media(max-width: 800px) {
-            .living-products {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+.image-wrap {
+    position: relative;
+    height: 570px;
+    overflow: hidden;
+    background: #e8dfd4;
+    box-shadow: 0 22px 55px #39291f18;
+}
 
-        @media(max-width: 550px) {
-            .living-products {
-                grid-template-columns: 1fr;
-                padding: 50px 7%;
-            }
-        }
-    </style>
+.image-wrap img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 1.5s cubic-bezier(.2,.7,.2,1);
+}
+
+.living-card:hover .image-wrap img {
+    transform: scale(1.055);
+}
+
+.image-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg,#24170b35,transparent 45%);
+    pointer-events: none;
+}
+
+.collection-number {
+    position: absolute;
+    bottom: 24px;
+    left: 28px;
+    color: white;
+    font: 11px Arial,sans-serif;
+    letter-spacing: 3px;
+    z-index: 1;
+}
+
+.living-info {
+    padding: 35px 25px;
+}
+
+.living-info .eyebrow {
+    color: var(--gold);
+    font: 11px Arial,sans-serif;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.living-info h2 {
+    font-size: clamp(30px,3.4vw,48px);
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--brown);
+    margin: 0 0 24px;
+}
+
+.living-info p {
+    font: 14px/2 Arial,sans-serif;
+    color: var(--muted);
+    max-width: 390px;
+    margin-bottom: 32px;
+}
+
+.gold-line {
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 30px;
+    transition: width .5s ease;
+}
+
+.living-card:hover .gold-line { width: 100px; }
+
+.living-info a {
+    display: inline-block;
+    padding: 15px 23px;
+    border: 1px solid var(--gold);
+    color: var(--brown);
+    text-decoration: none;
+    font: 11px Arial,sans-serif;
+    letter-spacing: 1.5px;
+    transition: .35s ease;
+}
+
+.living-info a:hover {
+    background: var(--brown);
+    border-color: var(--brown);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(55px);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.back-home {
+    text-align: center;
+    padding: 25px 20px 100px;
+}
+
+.back-home p {
+    color: var(--muted);
+    font: 13px/1.8 Arial,sans-serif;
+    margin-bottom: 25px;
+}
+
+@media(max-width:850px) {
+    .living-card,
+    .living-card.reverse {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin: 45px 0 75px;
+    }
+
+    .living-card.reverse .image-wrap { order: 0; }
+
+    .image-wrap { height: 470px; }
+
+    .living-info { padding: 35px 12px; }
+}
+
+@media(max-width:550px) {
+    .gallery-hero {
+        min-height: 45vh;
+        padding: 90px 7%;
+    }
+
+    .gallery-hero .tagline { letter-spacing: 3px; }
+
+    .living-products { padding: 15px 6%; }
+
+    .image-wrap { height: 350px; }
+
+    .living-info h2 { font-size: 34px; }
+
+    .living-card { margin-bottom: 55px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <div class="announcement">
-    ELEGANT DESIGNS • QUALITY CRAFTSMANSHIP • BEAUTIFUL LIVING
+ELEGANT DESIGNS • QUALITY CRAFTSMANSHIP • BEAUTIFUL LIVING
 </div>
 
 <header class="navbar">
@@ -121,35 +262,145 @@
 <section class="gallery-hero">
     <p class="tagline">THE LIVING COLLECTION</p>
     <h1>Luxury Living Rooms</h1>
-    <p>Discover elegant sofas and beautiful furniture designed for comfortable living.</p>
+    <p class="intro">
+        Discover timeless furniture, beautifully crafted spaces
+        and elegant designs that make every moment at home special.
+    </p>
+    <div class="gallery-line"></div>
 </section>
 
 <main class="living-products">
 
-    <article class="living-card">
-        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900" alt="Modern sofa living room">
-        <h2>Modern Sofa Collection</h2>
-        <p>Elegant seating for beautiful homes.</p>
-        <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20modern%20sofas." target="_blank">ENQUIRE ON WHATSAPP →</a>
+    <article class="living-card reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600"
+                 alt="Modern luxury sofa collection">
+            <span class="collection-number">COLLECTION 01 — SOFAS</span>
+        </div>
+        <div class="living-info">
+            <div class="eyebrow">01 / THE ART OF COMFORT</div>
+            <h2>Modern Sofa Collection</h2>
+            <div class="gold-line"></div>
+            <p>
+                Discover beautifully designed sofas that bring together
+                comfort, elegance and contemporary style.
+                Create a welcoming living space with furniture
+                made for everyday moments.
+            </p>
+            <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20modern%20sofas."
+               target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
     </article>
 
-    <article class="living-card">
-        <img src="https://images.unsplash.com/photo-1550254478-ead40cc54513?w=900" alt="Elegant living room furniture">
-        <h2>Elegant Living Spaces</h2>
-        <p>Thoughtful designs for everyday comfort.</p>
-        <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20living%20room%20furniture." target="_blank">ENQUIRE ON WHATSAPP →</a>
+    <article class="living-card reverse reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1550254478-ead40cc54513?w=1600"
+                 alt="Elegant living room interior">
+            <span class="collection-number">COLLECTION 02 — LIVING SPACES</span>
+        </div>
+        <div class="living-info">
+            <div class="eyebrow">02 / DESIGNED TO INSPIRE</div>
+            <h2>Elegant Living Spaces</h2>
+            <div class="gold-line"></div>
+            <p>
+                Transform your home with thoughtfully arranged
+                furniture and refined interiors.
+                Every detail adds warmth, character and
+                effortless sophistication to your space.
+            </p>
+            <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20living%20room%20furniture."
+               target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
     </article>
 
-    <article class="living-card">
-        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900" alt="Premium living room interior">
-        <h2>Premium Interiors</h2>
-        <p>Bring sophistication into your home.</p>
-        <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20premium%20living%20room%20interiors." target="_blank">ENQUIRE ON WHATSAPP →</a>
+    <article class="living-card reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600"
+                 alt="Premium living room interior design">
+            <span class="collection-number">COLLECTION 03 — INTERIORS</span>
+        </div>
+        <div class="living-info">
+            <div class="eyebrow">03 / TIMELESS ELEGANCE</div>
+            <h2>Premium Interiors</h2>
+            <div class="gold-line"></div>
+            <p>
+                Experience the beauty of balanced colours,
+                luxurious textures and carefully selected furniture.
+                Give your living room a distinctive and elegant identity.
+            </p>
+            <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20premium%20living%20room%20interiors."
+               target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
     </article>
+    
+<!-- COLLECTION 04 -->
+<article class="living-card reverse reveal">
+    <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=1600"
+             alt="Designer accent chairs">
+        <span class="collection-number">COLLECTION 04 — ACCENT CHAIRS</span>
+    </div>
+    <div class="living-info">
+        <div class="eyebrow">04 / DETAILS THAT DEFINE</div>
+        <h2>Designer Accent Chairs</h2>
+        <div class="gold-line"></div>
+        <p>
+            Add character to your living space with stylish accent chairs.
+            Discover elegant designs that combine comfort,
+            beautiful finishes and contemporary appeal.
+        </p>
+        <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20designer%20accent%20chairs."
+           target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+    </div>
+</article>
+
+<!-- COLLECTION 05 -->
+<article class="living-card reveal">
+    <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600"
+             alt="Modern TV unit and living room furniture">
+        <span class="collection-number">COLLECTION 05 — TV UNITS</span>
+    </div>
+    <div class="living-info">
+        <div class="eyebrow">05 / SMART & STYLISH</div>
+        <h2>Premium TV Units</h2>
+        <div class="gold-line"></div>
+        <p>
+            Bring style and functionality together with beautifully
+            designed TV units. Create an organised entertainment
+            space with a refined modern finish.
+        </p>
+        <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20premium%20TV%20units."
+           target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+    </div>
+</article>
+
+<!-- COLLECTION 06 -->
+<article class="living-card reverse reveal">
+    <div class="image-wrap">
+        <img src="https://imaokages.unsplash.com/photo-1499933374294-4584851497cc?w=1600"
+             alt="Elegant centre table furniture">
+        <span class="collection-number">COLLECTION 06 — CENTRE TABLES</span>
+    </div>
+    <div class="living-info">
+        <div class="eyebrow">06 / THE PERFECT FINISH</div>
+        <h2>Elegant Centre Tables</h2>
+        <div class="gold-line"></div>
+        <p>
+            Complete your living room with a statement centre table.
+            Explore elegant furniture designs that bring balance,
+            warmth and sophistication to your interiors.
+        </p>
+        <a href="https://wa.me/917875908260?text=I%20am%20interested%20in%20elegant%20centre%20tables."
+           target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+    </div>
+</article>
+
 
 </main>
 
 <div class="back-home">
+    <p>Discover more beautiful designs for your home.</p>
     <a href="index.html#exclusive" class="btn">BACK TO COLLECTIONS</a>
 </div>
 
@@ -157,6 +408,21 @@
     <p>PERFECT KITCHENS TROLLY & FURNITURE</p>
     <small>© 2026 All Rights Reserved.</small>
 </footer>
+
+<script>
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    revealObserver.observe(element);
+});
+</script>
 
 </body>
 </html>

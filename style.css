@@ -1117,12 +1117,13 @@ button,
 }
 
 .contact-details a {
+    display: inline-block;
+    margin-bottom: 15px;
     color: #817366;
     font-size: 14px;
     text-decoration: none;
     transition: color 0.3s ease;
 }
-
 .contact-details a:hover {
     color: #b89568;
 }

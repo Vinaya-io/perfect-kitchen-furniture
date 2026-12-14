@@ -1055,3 +1055,23 @@ button,
     pointer-events: auto !important;
     cursor: pointer !important;
 }
+.privacy-notice {
+    margin-top: 25px;
+    padding: 18px 22px;
+    background: #f8f5ef;
+    border-left: 3px solid #b89568;
+    text-align: left;
+}
+
+.privacy-notice span {
+    color: #39291f;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.privacy-notice p {
+    margin-top: 8px;
+    color: #817366;
+    font-size: 12px;
+    line-height: 1.8;
+}

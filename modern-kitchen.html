@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f5ef">
+
+    <title>Modern Modular Kitchen | Perfect Kitchens</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .gallery-hero {
+            padding: 110px 8%;
+            text-align: center;
+            background: var(--beige);
+        }
+
+        .gallery-hero h1 {
+            font-size: clamp(36px, 5vw, 62px);
+            font-weight: normal;
+            color: var(--brown);
+            margin: 15px 0 20px;
+        }
+
+        .gallery-hero p {
+            font-family: Arial, sans-serif;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .kitchen-products {
+            padding: 35px 8% 90px;
+        }
+
+        .kitchen-card {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 7%;
+            margin: 65px 0 110px;
+        }
+
+        .kitchen-card.reverse {
+            grid-template-columns: 0.8fr 1.2fr;
+        }
+
+        .kitchen-card.reverse .image-wrap {
+            order: 2;
+        }
+
+        .kitchen-card.reverse .kitchen-info {
+            order: 1;
+        }
+
+        .image-wrap {
+            height: clamp(350px, 48vw, 620px);
+            overflow: hidden;
+            background: var(--beige);
+        }
+
+        .image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+        }
+
+        .kitchen-card:hover .image-wrap img {
+            transform: scale(1.06);
+        }
+
+        .kitchen-info {
+            padding: 25px 0;
+        }
+
+        .collection-number {
+            display: block;
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 4px;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font: 11px Arial, sans-serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .kitchen-info h2 {
+            color: var(--brown);
+            font-size: clamp(27px, 3.2vw, 43px);
+            font-weight: normal;
+            line-height: 1.25;
+            margin: 18px 0;
+        }
+
+        .kitchen-info p {
+            color: var(--muted);
+            font: 14px/2 Arial, sans-serif;
+            max-width: 420px;
+            margin-bottom: 30px;
+        }
+
+        .gold-line {
+            width: 55px;
+            height: 1px;
+            background: var(--gold);
+            margin-bottom: 28px;
+        }
+
+        .enquire-link {
+            display: inline-block;
+            padding: 14px 22px;
+            border: 1px solid var(--gold);
+            color: var(--brown);
+            text-decoration: none;
+            font: 11px Arial, sans-serif;
+            letter-spacing: 1.5px;
+            transition: background .35s ease, color .35s ease,
+                        transform .35s ease;
+        }
+
+        .enquire-link:hover {
+            background: var(--brown);
+            color: white;
+            border-color: var(--brown);
+            transform: translateY(-3px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(55px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-home {
+            text-align: center;
+            padding: 10px 20px 85px;
+        }
+
+        @media(max-width: 800px) {
+            .kitchen-card,
+            .kitchen-card.reverse {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                margin: 50px 0 85px;
+            }
+
+            .kitchen-card.reverse .image-wrap,
+            .kitchen-card.reverse .kitchen-info {
+                order: initial;
+            }
+
+            .image-wrap {
+                height: 430px;
+            }
+
+            .kitchen-info {
+                padding: 10px 5px;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .gallery-hero {
+                padding: 75px 7%;
+            }
+
+            .kitchen-products {
+                padding: 20px 7% 55px;
+            }
+
+            .image-wrap {
+                height: 340px;
+            }
+
+            .kitchen-card,
+            .kitchen-card.reverse {
+                margin: 40px 0 65px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .image-wrap img,
+            .enquire-link {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="announcement">
+    ELEGANT DESIGNS • QUALITY CRAFTSMANSHIP • BEAUTIFUL LIVING
+</div>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <span>PERFECT</span>
+        <small>KITCHENS TROLLY & FURNITURE</small>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#collections">Collections</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <a href="index.html#contact" class="nav-btn">Enquire Now</a>
+</header>
+
+<section class="gallery-hero">
+    <p class="tagline">THE KITCHEN COLLECTION</p>
+    <h1>Modern Modular Kitchens</h1>
+    <p>Beautiful Kitchens, Thoughtfully Designed.</p>
+</section>
+
+<main class="kitchen-products">
+
+    <!-- 01 -->
+    <article class="kitchen-card reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400"
+                 alt="Modern L shaped modular kitchen" loading="lazy">
+        </div>
+        <div class="kitchen-info">
+            <span class="collection-number">01 / 06</span>
+            <span class="eyebrow">Modern Collection</span>
+            <h2>L-Shaped Modular Kitchen</h2>
+            <div class="gold-line"></div>
+            <p>A practical and elegant kitchen layout designed to make the best use of corner spaces while creating a comfortable cooking area.</p>
+            <a class="enquire-link" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20an%20L-shaped%20modular%20kitchen." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="kitchen-card reverse reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400"
+                 alt="U shaped modular kitchen design" loading="lazy">
+        </div>
+        <div class="kitchen-info">
+            <span class="collection-number">02 / 06</span>
+            <span class="eyebrow">Elegant Collection</span>
+            <h2>U-Shaped Modular Kitchen</h2>
+            <div class="gold-line"></div>
+            <p>A spacious layout offering generous countertop areas and organised storage for a beautifully functional kitchen.</p>
+            <a class="enquire-link" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20a%20U-shaped%20modular%20kitchen." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="kitchen-card reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1400"
+                 alt="Parallel modular kitchen interior" loading="lazy">
+        </div>
+        <div class="kitchen-info">
+            <span class="collection-number">03 / 06</span>
+            <span class="eyebrow">Contemporary Collection</span>
+            <h2>Parallel Kitchen Design</h2>
+            <div class="gold-line"></div>
+            <p>A smart two-sided kitchen layout that creates an efficient workflow with stylish storage and clean finishes.</p>
+            <a class="enquire-link" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20a%20parallel%20kitchen." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="kitchen-card reverse reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1400"
+                 alt="Straight modular kitchen design" loading="lazy">
+        </div>
+        <div class="kitchen-info">
+            <span class="collection-number">04 / 06</span>
+            <span class="eyebrow">Minimal Collection</span>
+            <h2>Straight Kitchen Design</h2>
+            <div class="gold-line"></div>
+            <p>A clean and space-conscious design that combines everyday convenience with a refined modern appearance.</p>
+            <a class="enquire-link" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20a%20straight%20kitchen%20design." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="kitchen-card reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400"
+                 alt="Luxury island modular kitchen" loading="lazy">
+        </div>
+        <div class="kitchen-info">
+            <span class="collection-number">05 / 06</span>
+            <span class="eyebrow">Luxury Collection</span>
+            <h2>Island Modular Kitchen</h2>
+            <div class="gold-line"></div>
+            <p>A stylish island concept that brings together additional workspace, a welcoming gathering area and premium design.</p>
+            <a class="enquire-link" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20an%20island%20modular%20kitchen." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
+    </article>
+
+    <!-- 06 -->
+    <article class="kitchen-card reverse reveal">
+        <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1400"
+                 alt="Premium handleless modular kitchen" loading="lazy">
+        </div>
+        <div class="kitchen-info">
+            <span class="collection-number">06 / 06</span>
+            <span class="eyebrow">Signature Collection</span>
+            <h2>Premium Handleless Kitchen</h2>
+            <div class="gold-line"></div>
+            <p>Discover sleek cabinetry and seamless finishes for a sophisticated kitchen with a beautifully uncluttered look.</p>
+            <a class="enquire-link" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20a%20premium%20handleless%20kitchen." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+        </div>
+    </article>
+
+</main>
+
+<div class="back-home">
+    <a href="index.html#collections" class="btn">BACK TO COLLECTIONS</a>
+</div>
+
+<footer>
+    <p>PERFECT KITCHENS TROLLY & FURNITURE</p>
+    <small>© 2026 All Rights Reserved.</small>
+</footer>
+
+<script>
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealItems.forEach(item => observer.observe(item));
+    } else {
+        revealItems.forEach(item => item.classList.add("visible"));
+    }
+</script>
+
+</body>
+</html>

@@ -1123,6 +1123,7 @@ button,
     font-size: 14px;
     text-decoration: none;
     transition: color 0.3s ease;
+      white-space: nowrap; 
 }
 .contact-details a:hover {
     color: #b89568;

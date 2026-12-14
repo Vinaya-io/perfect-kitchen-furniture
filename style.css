@@ -1075,3 +1075,86 @@ button,
     font-size: 12px;
     line-height: 1.8;
 }
+   
+/* CONTACT US SECTION */
+
+.contact-info {
+    padding: 100px 8%;
+    text-align: center;
+    background: #f8f5ef;
+}
+
+.contact-info h2 {
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: normal;
+    color: #39291f;
+    margin-bottom: 15px;
+}
+
+.contact-intro {
+    color: #817366;
+    line-height: 1.8;
+    margin-bottom: 45px;
+}
+
+.contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.contact-info-card {
+    padding: 35px 20px;
+    background: #eee5d8;
+    border: 1px solid rgba(184, 149, 104, 0.35);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.contact-info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(57, 41, 31, 0.10);
+}
+
+.contact-info-card span {
+    color: #b89568;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.contact-info-card h3 {
+    color: #39291f;
+    font-size: 19px;
+    margin: 15px 0;
+    font-weight: normal;
+}
+
+.contact-info-card a {
+    color: #533a2b;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.contact-info-card a:hover {
+    color: #b89568;
+}
+
+.contact-enquiry-btn {
+    display: inline-block;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    .contact-info {
+        padding: 70px 7%;
+    }
+
+    .contact-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+}

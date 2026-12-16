@@ -1176,5 +1176,26 @@ button,
     border-radius: 8px;
 }
    
+/* REMOVE OLD BACKGROUND PHOTOS FROM PRODUCT CARDS */
 
+.product-image,
+.product-image.kitchen,
+.product-image.trolley,
+.product-image.sofa,
+.product-image.bed,
+.product-image.wardrobe,
+.product-image.containers {
+    background-image: none !important;
+    background-color: #f8f5ef;
+}
+
+/* DISPLAY YOUR UPLOADED PHOTOS */
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    object-position: center;
+    display: block;
+}
 

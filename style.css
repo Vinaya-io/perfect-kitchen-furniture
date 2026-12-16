@@ -51,11 +51,15 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 22px 8%;
-    background: rgba(248, 245, 239, 0.97);
+    background: rgba(248, 245, 239, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 3px 18px #00000008;
+    border-bottom: 1px solid rgba(184, 149, 104, 0.2);
+    box-shadow: 0 5px 25px rgba(57, 41, 31, 0.06);
+    transition: all 0.4s ease;
 }
 
 .logo {

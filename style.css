@@ -326,6 +326,52 @@ nav a:hover {
         line-height: 1.9;
     }
 }
+/* PREMIUM HERO SLIDER FINISH */
+
+.hero {
+    min-height: 85vh;
+    padding: 100px 10%;
+}
+
+.hero-slide {
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-slide::after {
+    background: linear-gradient(
+        90deg,
+        rgba(30, 20, 14, 0.82) 0%,
+        rgba(30, 20, 14, 0.48) 48%,
+        rgba(30, 20, 14, 0.12) 100%
+    );
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.hero h1 {
+    font-size: clamp(44px, 6vw, 78px);
+    line-height: 1.08;
+    letter-spacing: -1px;
+}
+
+.hero-content p {
+    max-width: 560px;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 600px) {
+    .hero {
+        min-height: 68vh;
+        padding: 70px 7%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+}
 
 
 /* CONTACT SECTION */

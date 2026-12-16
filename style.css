@@ -1312,3 +1312,55 @@ button,
     padding: 0 22px;
     line-height: 1.8;
 }
+/* PREMIUM MODULAR KITCHEN GALLERY */
+
+.kitchen-gallery {
+    background: #eee5d8;
+    padding: 110px 8%;
+}
+
+.kitchen-gallery h2 {
+    letter-spacing: 0.5px;
+}
+
+.gallery-grid {
+    gap: 25px;
+}
+
+.gallery-item {
+    min-height: 360px;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(57, 41, 31, 0.10);
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(57, 41, 31, 0.16);
+}
+
+.gallery-item::after {
+    background: linear-gradient(
+        180deg,
+        transparent 30%,
+        rgba(30, 20, 12, 0.78) 100%
+    );
+}
+
+.gallery-item span {
+    font-size: 22px;
+    letter-spacing: 0.3px;
+}
+
+.kitchen-explore {
+    border-radius: 2px;
+    background: rgba(57, 41, 31, 0.35);
+    backdrop-filter: blur(5px);
+}
+
+@media (max-width: 600px) {
+    .gallery-item {
+        min-height: 280px;
+    }
+}

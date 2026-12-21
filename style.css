@@ -865,19 +865,6 @@ footer small {
     color: #d0b99e;
 }
 
-/* 13. SCROLL REVEAL */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
 /* 14. ANIMATIONS */
 
 @keyframes fadeUp {
@@ -1392,4 +1379,53 @@ button:focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 5px;
 }
+/* PREMIUM KITCHEN PAGE REFINEMENTS */
 
+.gallery-hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-hero h1 {
+    letter-spacing: -1.5px;
+}
+
+.kitchen-card {
+    align-items: center;
+}
+
+.image-wrap {
+    border-radius: 3px;
+    box-shadow: 0 20px 55px rgba(57, 41, 31, 0.10);
+}
+
+.image-wrap img {
+    will-change: transform;
+}
+
+.kitchen-info h2 {
+    letter-spacing: -0.7px;
+}
+
+.enquire-link {
+    border-radius: 2px;
+}
+
+.enquire-link:hover {
+    box-shadow: 0 8px 22px rgba(57, 41, 31, 0.14);
+}
+
+@media (max-width: 550px) {
+    .gallery-hero h1 {
+        font-size: 36px;
+        line-height: 1.2;
+    }
+
+    .image-wrap {
+        height: 300px;
+    }
+
+    .kitchen-info p {
+        font-size: 13px;
+    }
+}

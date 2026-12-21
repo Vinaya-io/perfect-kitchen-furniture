@@ -48,9 +48,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // 2. PREMIUM SCROLL REVEAL
 
     const revealElements = document.querySelectorAll(
-        "section:not(.hero), .product, .gallery-item, .exclusive-item"
-    );
-
+    ".reveal, section:not(.hero), .product, .gallery-item, .exclusive-item, .kitchen-card"
+);
     if (!reduceMotion && "IntersectionObserver" in window) {
 
         const observer = new IntersectionObserver((entries) => {

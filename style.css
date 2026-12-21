@@ -1089,3 +1089,307 @@ footer small {
 
 }
 
+/* =========================================
+   PREMIUM DESIGN UPGRADE — VERSION 2
+========================================= */
+
+/* Elegant typography and page rendering */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--gold);
+    color: white;
+}
+
+/* Premium navigation */
+
+.navbar {
+    padding: 19px 7%;
+    transition: padding 0.35s ease, box-shadow 0.35s ease;
+}
+
+.logo {
+    font-size: 25px;
+    letter-spacing: 3.5px;
+}
+
+.logo small {
+    font-size: 8px;
+    letter-spacing: 3.2px;
+}
+
+nav a {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+}
+
+/* Hero transformation */
+
+.hero {
+    min-height: 88vh;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6.5vw, 86px);
+    line-height: 1.12;
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.hero-slide::after {
+    background: linear-gradient(
+        90deg,
+        rgba(32, 22, 16, 0.86),
+        rgba(32, 22, 16, 0.38) 55%,
+        rgba(32, 22, 16, 0.08)
+    );
+}
+
+/* Premium buttons */
+
+.btn,
+.nav-btn,
+.product-enquiry,
+.kitchen-explore {
+    transition: all 0.4s ease;
+}
+
+.btn {
+    letter-spacing: 2px;
+    padding: 17px 35px;
+}
+
+.btn:hover {
+    letter-spacing: 2.5px;
+}
+
+/* Section headings */
+
+.collections,
+.kitchen-gallery,
+.exclusive-collection,
+.about,
+.contact-info {
+    position: relative;
+}
+
+.collections h2,
+.kitchen-gallery h2,
+.exclusive-heading h2,
+.about h2,
+.contact-info h2 {
+    letter-spacing: -0.7px;
+    line-height: 1.25;
+}
+
+.section-intro,
+.gallery-intro {
+    max-width: 600px;
+}
+
+/* Luxury product cards */
+
+.products {
+    gap: 32px;
+}
+
+.product {
+    border: none;
+    border-radius: 3px;
+    box-shadow: 0 10px 35px rgba(57,41,31,0.07);
+}
+
+.product:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 45px rgba(57,41,31,0.13);
+}
+
+.product-image {
+    height: 320px;
+}
+
+.product h3 {
+    font-size: 23px;
+    margin-top: 28px;
+}
+
+.product-enquiry {
+    padding: 13px 22px;
+    letter-spacing: 1.5px;
+}
+
+/* Gallery transformation */
+
+.gallery-grid {
+    gap: 28px;
+}
+
+.gallery-item {
+    min-height: 420px;
+    border-radius: 3px;
+}
+
+.gallery-item::after {
+    background: linear-gradient(
+        180deg,
+        rgba(30,20,12,0.02) 15%,
+        rgba(30,20,12,0.78) 100%
+    );
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px);
+}
+
+.gallery-item span {
+    font-size: 25px;
+}
+
+/* Exclusive collection */
+
+.exclusive-list {
+    gap: 80px;
+}
+
+.exclusive-item {
+    background: #f0e8dc;
+    border-radius: 3px;
+}
+
+.exclusive-image {
+    overflow: hidden;
+}
+
+.exclusive-content {
+    padding: 55px;
+}
+
+.exclusive-content h3 {
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+/* About section */
+
+.about {
+    padding-top: 125px;
+    padding-bottom: 125px;
+}
+
+.about p:not(.tagline) {
+    line-height: 2.1;
+}
+
+/* Contact section */
+
+.contact-details {
+    max-width: 680px;
+}
+
+.contact-details div {
+    padding: 25px 15px;
+    transition: background 0.3s ease;
+}
+
+.contact-details div:hover {
+    background: rgba(238,229,216,0.5);
+}
+
+/* Footer */
+
+footer {
+    padding: 45px 20px;
+    letter-spacing: 0.5px;
+}
+
+footer p {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Refined responsive layout */
+
+@media (max-width: 1000px) {
+    .navbar {
+        padding: 18px 4%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .gallery-item {
+        min-height: 340px;
+    }
+
+    .exclusive-content {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        gap: 15px;
+        padding: 17px 4%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    nav {
+        gap: 12px 16px;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        font-size: clamp(39px, 10vw, 53px);
+    }
+
+    .product-image {
+        height: 290px;
+    }
+
+    .gallery-item {
+        min-height: 310px;
+    }
+
+    .exclusive-list {
+        gap: 40px;
+    }
+
+    .exclusive-content {
+        padding: 30px 24px;
+    }
+
+    .exclusive-content h3 {
+        font-size: 29px;
+    }
+
+    .about {
+        padding: 80px 7%;
+    }
+}
+
+/* Keyboard accessibility */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+

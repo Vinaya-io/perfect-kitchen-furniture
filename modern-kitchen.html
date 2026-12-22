@@ -43,13 +43,7 @@
     transition: grid-template-columns 0.65s ease;
 }
 
-.kitchen-card:hover {
-    grid-template-columns: 1.5fr 0.5fr;
-}
 
-.kitchen-card.reverse:hover {
-    grid-template-columns: 0.5fr 1.5fr;
-}
 
         .kitchen-card.reverse {
             grid-template-columns: 0.8fr 1.2fr;
@@ -75,6 +69,7 @@
     overflow: hidden;
     background: var(--beige);
     border-radius: 4px;
+    border: 1px solid transparent;
 }
 
 .image-wrap img {
@@ -90,16 +85,25 @@
 }
 
 .kitchen-card:hover .image-wrap img {
-    transform: scale(1.08);
-    filter: brightness(1.06);
+    transform: scale(1.12);
+    filter: brightness(1.07) contrast(1.03);
 }
 
+.kitchen-card .image-wrap img {
+    transition:
+        transform 1s cubic-bezier(.2,.7,.2,1),
+        filter 1s ease;
+}
 .kitchen-card .image-wrap {
-    transition: box-shadow 0.65s ease;
+    transition:
+        box-shadow 0.8s ease,
+        transform 0.8s ease;
 }
 
 .kitchen-card:hover .image-wrap {
-    box-shadow: 0 22px 55px rgba(57, 41, 31, 0.18);
+    box-shadow: 0 28px 65px rgba(57, 41, 31, 0.24);
+    transform: translateY(-6px);
+    border-color: rgba(184, 149, 104, 0.65);
 }
 
         .kitchen-info {

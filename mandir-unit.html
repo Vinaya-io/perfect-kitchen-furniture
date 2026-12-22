@@ -1,35 +1,50 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f8f5ef">
+
     <title>Premium Mandir Units | Perfect Kitchens Trolly & Furniture</title>
+
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .gallery-hero {
-            padding: 110px 8%;
+        .mandir-hero {
+            padding: 110px 8% 80px;
             text-align: center;
-            background: var(--beige);
+            background: #eee5d8;
         }
 
-        .gallery-hero h1 {
+        .mandir-hero .eyebrow {
+            color: #b89568;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .mandir-hero h1 {
+            color: #39291f;
             font-size: clamp(36px, 5vw, 62px);
-            font-weight: normal;
-            color: var(--brown);
-            margin: 15px 0 20px;
+            font-weight: 400;
+            margin: 0 0 20px;
         }
 
-        .gallery-hero p {
+        .mandir-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #817366;
             font-family: Arial, sans-serif;
-            color: var(--muted);
-            line-height: 1.8;
+            line-height: 1.9;
+            font-size: 14px;
         }
 
         .mandir-products {
-            padding: 35px 8% 90px;
+            padding: 45px 8% 90px;
+            background: #f8f5ef;
         }
 
         .mandir-card {
@@ -53,9 +68,16 @@
         }
 
         .image-wrap {
+            position: relative;
             height: clamp(350px, 48vw, 620px);
             overflow: hidden;
-            background: var(--beige);
+            background: #eee5d8;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            transition:
+                box-shadow 0.8s ease,
+                transform 0.8s ease,
+                border-color 0.8s ease;
         }
 
         .image-wrap img {
@@ -63,11 +85,20 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+            transition:
+                transform 1s cubic-bezier(.2, .7, .2, 1),
+                filter 1s ease;
         }
 
         .mandir-card:hover .image-wrap img {
-            transform: scale(1.06);
+            transform: scale(1.12);
+            filter: brightness(1.07) contrast(1.03);
+        }
+
+        .mandir-card:hover .image-wrap {
+            box-shadow: 0 28px 65px rgba(57, 41, 31, 0.24);
+            transform: translateY(-6px);
+            border-color: rgba(184, 149, 104, 0.65);
         }
 
         .mandir-info {
@@ -75,65 +106,79 @@
         }
 
         .collection-number {
-            display: block;
-            color: var(--gold);
-            font-size: 13px;
-            letter-spacing: 4px;
-            margin-bottom: 28px;
+            color: #b89568;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 24px;
         }
 
-        .eyebrow {
-            color: var(--gold);
-            font: 11px Arial, sans-serif;
-            letter-spacing: 3px;
+        .mandir-info .eyebrow {
+            color: #817366;
+            font-size: 10px;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
+            margin-bottom: 14px;
         }
 
         .mandir-info h2 {
-            color: var(--brown);
-            font-size: clamp(27px, 3.2vw, 43px);
-            font-weight: normal;
+            color: #39291f;
+            font-size: clamp(27px, 3vw, 40px);
             line-height: 1.25;
-            margin: 18px 0;
+            font-weight: 400;
+            margin: 0 0 20px;
         }
 
         .mandir-info p {
-            color: var(--muted);
-            font: 14px/2 Arial, sans-serif;
-            max-width: 420px;
-            margin-bottom: 30px;
+            color: #817366;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 25px;
         }
 
         .gold-line {
             width: 55px;
             height: 1px;
-            background: var(--gold);
-            margin-bottom: 28px;
+            background: #b89568;
+            margin: 25px 0;
         }
 
         .enquire-link {
             display: inline-block;
-            padding: 14px 22px;
-            border: 1px solid var(--gold);
-            color: var(--brown);
+            padding: 14px 27px;
+            background: #39291f;
+            color: #fff;
             text-decoration: none;
-            font: 11px Arial, sans-serif;
-            letter-spacing: 1.5px;
-            transition: background .35s ease, color .35s ease,
-                        transform .35s ease;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: background 0.35s ease, transform 0.35s ease;
         }
 
         .enquire-link:hover {
-            background: var(--brown);
-            color: white;
-            border-color: var(--brown);
+            background: #b89568;
             transform: translateY(-3px);
+        }
+
+        .mandir-back {
+            text-align: center;
+            padding: 15px 0 70px;
+        }
+
+        .mandir-back a {
+            color: #533a2b;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #b89568;
+            padding-bottom: 8px;
         }
 
         .reveal {
             opacity: 0;
-            transform: translateY(55px);
-            transition: opacity 1s ease, transform 1s ease;
+            transform: translateY(45px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
         }
 
         .reveal.visible {
@@ -141,17 +186,12 @@
             transform: translateY(0);
         }
 
-        .back-home {
-            text-align: center;
-            padding: 10px 20px 85px;
-        }
-
-        @media(max-width: 800px) {
+        @media (max-width: 800px) {
             .mandir-card,
             .mandir-card.reverse {
                 grid-template-columns: 1fr;
                 gap: 25px;
-                margin: 50px 0 85px;
+                margin: 55px 0 85px;
             }
 
             .mandir-card.reverse .image-wrap,
@@ -168,13 +208,13 @@
             }
         }
 
-        @media(max-width: 550px) {
-            .gallery-hero {
-                padding: 75px 7%;
+        @media (max-width: 550px) {
+            .mandir-hero {
+                padding: 80px 6% 60px;
             }
 
             .mandir-products {
-                padding: 20px 7% 55px;
+                padding: 25px 6% 60px;
             }
 
             .image-wrap {
@@ -187,16 +227,30 @@
             }
         }
 
-        @media(prefers-reduced-motion: reduce) {
-            .reveal {
-                opacity: 1;
+        @media (hover: none) {
+            .mandir-card:hover .image-wrap img {
                 transform: none;
+                filter: none;
+            }
+
+            .mandir-card:hover .image-wrap {
+                transform: none;
+                box-shadow: none;
+                border-color: transparent;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .mandir-card,
+            .image-wrap,
+            .image-wrap img,
+            .reveal {
                 transition: none;
             }
 
-            .image-wrap img,
-            .enquire-link {
-                transition: none;
+            .reveal {
+                opacity: 1;
+                transform: none;
             }
         }
     </style>
@@ -204,118 +258,220 @@
 
 <body>
 
-<div class="announcement">
-    ELEGANT DESIGNS • QUALITY CRAFTSMANSHIP • BEAUTIFUL LIVING
-</div>
+    <div class="announcement">
+        ELEGANT DESIGNS • QUALITY CRAFTSMANSHIP • BEAUTIFUL LIVING
+    </div>
 
-<header class="navbar">
-    <a href="index.html" class="logo">
-        <span>PERFECT</span>
-        <small>KITCHENS TROLLY & FURNITURE</small>
-    </a>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            PERFECT
+            <span>KITCHENS TROLLY & FURNITURE</span>
+        </a>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="index.html#collections">Collections</a>
-        <a href="index.html#contact">Contact</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#collections">Collections</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="https://wa.me/917875908260" class="nav-cta">Enquire Now</a>
+        </div>
     </nav>
 
-    <a href="enquiry.html" class="nav-btn">Enquire Now</a>
-</header>
+    <header class="mandir-hero">
+        <div class="eyebrow">A Special Place in Your Home</div>
+        <h1>Elegant Mandir Units</h1>
+        <p>
+            Beautifully crafted mandir designs that bring elegance,
+            warmth and a timeless touch to your home.
+        </p>
+    </header>
 
-<section class="gallery-hero">
-    <p class="tagline">THE PREMIUM MANDIR COLLECTION</p>
-    <h1>Elegant Mandir Units</h1>
-    <p>Beautifully Designed Prayer Spaces for Your Home.</p>
-</section>
+    <main class="mandir-products">
 
-<main class="mandir-products">
+        <!-- 01 Premium Mandir Unit -->
+        <article class="mandir-card reveal">
+            <div class="image-wrap">
+                <img src="photos/mandir-unit-cover.jpg"
+                     alt="Premium Mandir Unit"
+                     loading="lazy">
+            </div>
 
-    <!-- 01 -->
-    <article class="mandir-card reveal">
-        <div class="image-wrap">
-            <img src="photos/mandir-unit-cover.jpg"
-                 alt="Premium Mandir Unit"
-                 loading="lazy">
-        </div>
+            <div class="mandir-info">
+                <div class="collection-number">01 / 06</div>
+                <div class="eyebrow">Signature Collection</div>
+                <h2>Premium Mandir Unit</h2>
+                <div class="gold-line"></div>
+                <p>
+                    A beautifully designed mandir unit with elegant
+                    detailing, thoughtful storage and a premium finish
+                    for your home.
+                </p>
+                <a class="enquire-link"
+                   href="https://wa.me/917875908260?text=I%20am%20interested%20in%20a%20premium%20Mandir%20Unit."
+                   target="_blank" rel="noopener">
+                    Enquire on WhatsApp
+                </a>
+            </div>
+        </article>
 
-        <div class="mandir-info">
-            <span class="collection-number">01 / 02</span>
-            <span class="eyebrow">Signature Collection</span>
-            <h2>Premium Mandir Unit</h2>
-            <div class="gold-line"></div>
-            <p>
-                Create a beautiful and peaceful prayer space in your
-                home with an elegant mandir design that complements
-                your interiors.
-            </p>
-            <a class="enquire-link"
-               href="https://wa.me/917875908260?text=I%20am%20interested%20in%20a%20premium%20Mandir%20Unit."
-               target="_blank" rel="noopener">
-                ENQUIRE ON WHATSAPP →
-            </a>
-        </div>
-    </article>
+        <!-- 02 Elegant Home Mandir -->
+        <article class="mandir-card reverse reveal">
+            <div class="image-wrap">
+                <img src="photos/mandir-unit-1.jpg"
+                     alt="Elegant Home Mandir Design"
+                     loading="lazy">
+            </div>
 
-    <!-- 02 -->
-    <article class="mandir-card reverse reveal">
-        <div class="image-wrap">
-            <img src="photos/mandir-unit-1.jpg"
-                 alt="Elegant Mandir Unit Design"
-                 loading="lazy">
-        </div>
+            <div class="mandir-info">
+                <div class="collection-number">02 / 06</div>
+                <div class="eyebrow">Elegant Collection</div>
+                <h2>Elegant Home Mandir</h2>
+                <div class="gold-line"></div>
+                <p>
+                    Create a peaceful corner in your home with an
+                    elegant mandir design made to complement your
+                    interior style.
+                </p>
+                <a class="enquire-link"
+                   href="https://wa.me/917875908260?text=I%20am%20interested%20in%20an%20Elegant%20Home%20Mandir."
+                   target="_blank" rel="noopener">
+                    Enquire on WhatsApp
+                </a>
+            </div>
+        </article>
 
-        <div class="mandir-info">
-            <span class="collection-number">02 / 02</span>
-            <span class="eyebrow">Elegant Collection</span>
-            <h2>Elegant Home Mandir</h2>
-            <div class="gold-line"></div>
-            <p>
-                Explore thoughtfully designed mandir furniture
-                that brings together attractive detailing,
-                practical storage and a graceful appearance.
-            </p>
-            <a class="enquire-link"
-               href="https://wa.me/917875908260?text=I%20am%20interested%20in%20an%20Elegant%20Home%20Mandir."
-               target="_blank" rel="noopener">
-                ENQUIRE ON WHATSAPP →
-            </a>
-        </div>
-    </article>
+        <!-- 03 Modern Wall-Mounted Mandir -->
+        <article class="mandir-card reveal">
+            <div class="image-wrap">
+                <img src="photos/mandir-unit-2.jpg"
+                     alt="Modern Wall Mounted Mandir"
+                     loading="lazy">
+            </div>
 
-</main>
+            <div class="mandir-info">
+                <div class="collection-number">03 / 06</div>
+                <div class="eyebrow">Modern Collection</div>
+                <h2>Modern Wall-Mounted Mandir</h2>
+                <div class="gold-line"></div>
+                <p>
+                    A modern wall-mounted design that makes smart use
+                    of space while adding a refined look to your
+                    interiors.
+                </p>
+                <a class="enquire-link"
+                   href="https://wa.me/917875908260?text=I%20am%20interested%20in%20a%20Modern%20Wall-Mounted%20Mandir."
+                   target="_blank" rel="noopener">
+                    Enquire on WhatsApp
+                </a>
+            </div>
+        </article>
 
-<div class="back-home">
-    <a href="index.html#kitchen-gallery" class="btn">
-        BACK TO COLLECTIONS
-    </a>
-</div>
+        <!-- 04 Traditional Wooden Mandir -->
+        <article class="mandir-card reverse reveal">
+            <div class="image-wrap">
+                <img src="photos/mandir-unit-3.jpg"
+                     alt="Traditional Wooden Mandir"
+                     loading="lazy">
+            </div>
 
-<footer>
-    <p>PERFECT KITCHENS TROLLY & FURNITURE</p>
-    <small>© 2026 All Rights Reserved.</small>
-</footer>
+            <div class="mandir-info">
+                <div class="collection-number">04 / 06</div>
+                <div class="eyebrow">Heritage Collection</div>
+                <h2>Traditional Wooden Mandir</h2>
+                <div class="gold-line"></div>
+                <p>
+                    Warm wooden finishes and timeless styling come
+                    together in a traditional mandir design for
+                    your home.
+                </p>
+                <a class="enquire-link"
+                   href="https://wa.me/917875908260?text=I%20am%20interested%20in%20a%20Traditional%20Wooden%20Mandir."
+                   target="_blank" rel="noopener">
+                    Enquire on WhatsApp
+                </a>
+            </div>
+        </article>
 
-<script>
-    const revealItems = document.querySelectorAll(".reveal");
+        <!-- 05 Premium Marble Finish Mandir -->
+        <article class="mandir-card reveal">
+            <div class="image-wrap">
+                <img src="photos/mandir-unit-4.jpg"
+                     alt="Premium Marble Finish Mandir"
+                     loading="lazy">
+            </div>
 
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
+            <div class="mandir-info">
+                <div class="collection-number">05 / 06</div>
+                <div class="eyebrow">Premium Collection</div>
+                <h2>Premium Marble Finish Mandir</h2>
+                <div class="gold-line"></div>
+                <p>
+                    A sophisticated marble-inspired finish that
+                    creates a graceful focal point in your living
+                    space.
+                </p>
+                <a class="enquire-link"
+                   href="https://wa.me/917875908260?text=I%20am%20interested%20in%20a%20Premium%20Marble%20Finish%20Mandir."
+                   target="_blank" rel="noopener">
+                    Enquire on WhatsApp
+                </a>
+            </div>
+        </article>
+
+        <!-- 06 Contemporary Mandir Design -->
+        <article class="mandir-card reverse reveal">
+            <div class="image-wrap">
+                <img src="photos/mandir-unit-5.jpg"
+                     alt="Contemporary Mandir Design"
+                     loading="lazy">
+            </div>
+
+            <div class="mandir-info">
+                <div class="collection-number">06 / 06</div>
+                <div class="eyebrow">Contemporary Collection</div>
+                <h2>Contemporary Mandir Design</h2>
+                <div class="gold-line"></div>
+                <p>
+                    A clean and contemporary mandir design with
+                    elegant details, created to suit modern homes.
+                </p>
+                <a class="enquire-link"
+                   href="https://wa.me/917875908260?text=I%20am%20interested%20in%20a%20Contemporary%20Mandir%20Design."
+                   target="_blank" rel="noopener">
+                    Enquire on WhatsApp
+                </a>
+            </div>
+        </article>
+
+    </main>
+
+    <div class="mandir-back">
+        <a href="index.html#kitchen-gallery">
+            ← Back to Collections
+        </a>
+    </div>
+
+    <footer class="footer">
+        <p>© PERFECT KITCHENS TROLLY & FURNITURE. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const revealItems = document.querySelectorAll(".reveal");
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("visible");
-                    obs.unobserve(entry.target);
+                    revealObserver.unobserve(entry.target);
                 }
             });
         }, {
             threshold: 0.12
         });
 
-        revealItems.forEach(item => observer.observe(item));
-    } else {
-        revealItems.forEach(item => item.classList.add("visible"));
-    }
-</script>
+        revealItems.forEach((item) => {
+            revealObserver.observe(item);
+        });
+    </script>
 
 </body>
 </html>

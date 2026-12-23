@@ -5,31 +5,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f8f5ef">
-    <title>Premium Kitchen Storage | Perfect Kitchens</title>
+
+    <title>Premium Kitchen Storage | Perfect Kitchens Trolly & Furniture</title>
+
     <link rel="stylesheet" href="style.css">
 
     <style>
         .storage-hero {
-            padding: 110px 8%;
+            padding: 110px 8% 85px;
             text-align: center;
-            background: var(--beige);
+            background: #eee5d8;
+        }
+
+        .storage-hero .tagline {
+            color: #b89568;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
         }
 
         .storage-hero h1 {
             font-size: clamp(36px, 5vw, 62px);
-            font-weight: normal;
-            color: var(--brown);
-            margin: 15px 0 20px;
+            font-weight: 400;
+            color: #39291f;
+            margin: 18px 0 20px;
         }
 
-        .storage-hero p {
+        .storage-hero .hero-description {
+            max-width: 650px;
+            margin: auto;
             font-family: Arial, sans-serif;
-            color: var(--muted);
-            line-height: 1.8;
+            color: #817366;
+            line-height: 1.9;
+            font-size: 14px;
         }
 
         .storage-products {
-            padding: 35px 8% 90px;
+            padding: 45px 8% 90px;
+            background: #f8f5ef;
         }
 
         .storage-card {
@@ -53,9 +66,16 @@
         }
 
         .storage-image {
+            position: relative;
             height: clamp(350px, 48vw, 620px);
             overflow: hidden;
-            background: var(--beige);
+            background: #eee5d8;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            transition:
+                box-shadow 0.8s ease,
+                transform 0.8s ease,
+                border-color 0.8s ease;
         }
 
         .storage-image img {
@@ -63,11 +83,20 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+            transition:
+                transform 1s cubic-bezier(.2, .7, .2, 1),
+                filter 1s ease;
         }
 
         .storage-card:hover .storage-image img {
-            transform: scale(1.06);
+            transform: scale(1.12);
+            filter: brightness(1.07) contrast(1.03);
+        }
+
+        .storage-card:hover .storage-image {
+            box-shadow: 0 28px 65px rgba(57, 41, 31, 0.24);
+            transform: translateY(-6px);
+            border-color: rgba(184, 149, 104, 0.65);
         }
 
         .storage-info {
@@ -76,64 +105,71 @@
 
         .storage-number {
             display: block;
-            color: var(--gold);
-            font-size: 13px;
-            letter-spacing: 4px;
-            margin-bottom: 28px;
+            color: #b89568;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
         }
 
         .storage-label {
-            color: var(--gold);
-            font: 11px Arial, sans-serif;
-            letter-spacing: 3px;
+            display: block;
+            color: #817366;
+            font: 10px Arial, sans-serif;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
+            margin-bottom: 14px;
         }
 
         .storage-info h2 {
-            color: var(--brown);
+            color: #39291f;
             font-size: clamp(27px, 3.2vw, 43px);
-            font-weight: normal;
+            font-weight: 400;
             line-height: 1.25;
-            margin: 18px 0;
+            margin: 0 0 20px;
         }
 
         .storage-info p {
-            color: var(--muted);
-            font: 14px/2 Arial, sans-serif;
+            color: #817366;
+            font: 13px/1.9 Arial, sans-serif;
             max-width: 420px;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .storage-line {
             width: 55px;
             height: 1px;
-            background: var(--gold);
-            margin-bottom: 28px;
+            background: #b89568;
+            margin: 25px 0;
         }
 
         .storage-enquire {
             display: inline-block;
-            padding: 14px 22px;
-            border: 1px solid var(--gold);
-            color: var(--brown);
+            padding: 14px 25px;
+            background: #39291f;
+            border: 1px solid #39291f;
+            color: white;
             text-decoration: none;
-            font: 11px Arial, sans-serif;
-            letter-spacing: 1.5px;
-            transition: background .35s ease, color .35s ease,
-                        transform .35s ease;
+            font: 10px Arial, sans-serif;
+            letter-spacing: 1.7px;
+            transition:
+                background 0.35s ease,
+                color 0.35s ease,
+                transform 0.35s ease;
         }
 
         .storage-enquire:hover {
-            background: var(--brown);
+            background: #b89568;
+            border-color: #b89568;
             color: white;
-            border-color: var(--brown);
             transform: translateY(-3px);
         }
 
         .reveal {
             opacity: 0;
-            transform: translateY(55px);
-            transition: opacity 1s ease, transform 1s ease;
+            transform: translateY(45px);
+            transition:
+                opacity 0.9s ease,
+                transform 0.9s ease;
         }
 
         .reveal.visible {
@@ -143,7 +179,17 @@
 
         .storage-back {
             text-align: center;
-            padding: 10px 20px 85px;
+            padding: 15px 20px 85px;
+            background: #f8f5ef;
+        }
+
+        .storage-back a {
+            color: #533a2b;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 2px;
+            border-bottom: 1px solid #b89568;
+            padding-bottom: 8px;
         }
 
         @media(max-width: 800px) {
@@ -151,7 +197,7 @@
             .storage-card.reverse {
                 grid-template-columns: 1fr;
                 gap: 25px;
-                margin: 50px 0 85px;
+                margin: 55px 0 85px;
             }
 
             .storage-card.reverse .storage-image,
@@ -170,11 +216,11 @@
 
         @media(max-width: 550px) {
             .storage-hero {
-                padding: 75px 7%;
+                padding: 80px 6% 60px;
             }
 
             .storage-products {
-                padding: 20px 7% 55px;
+                padding: 25px 6% 60px;
             }
 
             .storage-image {
@@ -187,6 +233,19 @@
             }
         }
 
+        @media(hover: none) {
+            .storage-card:hover .storage-image img {
+                transform: none;
+                filter: none;
+            }
+
+            .storage-card:hover .storage-image {
+                transform: none;
+                box-shadow: none;
+                border-color: transparent;
+            }
+        }
+
         @media(prefers-reduced-motion: reduce) {
             .reveal {
                 opacity: 1;
@@ -194,6 +253,7 @@
                 transition: none;
             }
 
+            .storage-image,
             .storage-image img,
             .storage-enquire {
                 transition: none;
@@ -225,112 +285,191 @@
 
 <section class="storage-hero">
     <p class="tagline">THE SMART STORAGE COLLECTION</p>
+
     <h1>Premium Kitchen Storage Solutions</h1>
-    <p>Beautifully organised spaces with thoughtful storage and elegant finishes.</p>
+
+    <p class="hero-description">
+        Beautifully organised spaces with thoughtful storage
+        and elegant finishes, designed for modern living.
+    </p>
 </section>
 
 <main class="storage-products">
 
-    <!-- 01 -->
+    <!-- 01 Premium Modular Cabinets -->
     <article class="storage-card reveal">
         <div class="storage-image">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400"
-                 alt="Premium modular kitchen cabinets" loading="lazy">
+            <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400"
+                alt="Premium modular kitchen cabinets"
+                loading="lazy">
         </div>
+
         <div class="storage-info">
             <span class="storage-number">01 / 06</span>
             <span class="storage-label">Cabinet Collection</span>
             <h2>Premium Modular Cabinets</h2>
             <div class="storage-line"></div>
-            <p>Well-designed modular cabinets provide organised storage while keeping your kitchen elegant and practical.</p>
-            <a class="storage-enquire" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20premium%20modular%20cabinets." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+
+            <p>
+                Well-designed modular cabinets provide organised
+                storage while keeping your kitchen elegant and practical.
+            </p>
+
+            <a class="storage-enquire"
+               href="https://wa.me/917875908260?text=I%20am%20interested%20in%20premium%20modular%20cabinets."
+               target="_blank" rel="noopener">
+                ENQUIRE ON WHATSAPP →
+            </a>
         </div>
     </article>
 
-    <!-- 02 -->
+    <!-- 02 Modern Pantry Storage -->
     <article class="storage-card reverse reveal">
         <div class="storage-image">
-            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400"
-                 alt="Kitchen pantry storage design" loading="lazy">
+            <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400"
+                alt="Kitchen pantry storage design"
+                loading="lazy">
         </div>
+
         <div class="storage-info">
             <span class="storage-number">02 / 06</span>
             <span class="storage-label">Pantry Collection</span>
             <h2>Modern Pantry Storage</h2>
             <div class="storage-line"></div>
-            <p>Dedicated pantry storage helps organise groceries and everyday kitchen essentials in one convenient place.</p>
-            <a class="storage-enquire" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20modern%20pantry%20storage." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+
+            <p>
+                Dedicated pantry storage helps organise groceries
+                and everyday kitchen essentials in one convenient place.
+            </p>
+
+            <a class="storage-enquire"
+               href="https://wa.me/917875908260?text=I%20am%20interested%20in%20modern%20pantry%20storage."
+               target="_blank" rel="noopener">
+                ENQUIRE ON WHATSAPP →
+            </a>
         </div>
     </article>
 
-    <!-- 03 -->
+    <!-- 03 Designer Tall Units -->
     <article class="storage-card reveal">
         <div class="storage-image">
-            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1400"
-                 alt="Kitchen tall unit storage" loading="lazy">
+            <img
+                src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1400"
+                alt="Kitchen tall unit storage"
+                loading="lazy">
         </div>
+
         <div class="storage-info">
             <span class="storage-number">03 / 06</span>
             <span class="storage-label">Tall Unit Collection</span>
             <h2>Designer Tall Units</h2>
             <div class="storage-line"></div>
-            <p>Make better use of vertical space with tall storage units designed for a coordinated kitchen interior.</p>
-            <a class="storage-enquire" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20designer%20tall%20units." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+
+            <p>
+                Make better use of vertical space with tall storage
+                units designed for a coordinated kitchen interior.
+            </p>
+
+            <a class="storage-enquire"
+               href="https://wa.me/917875908260?text=I%20am%20interested%20in%20designer%20tall%20units."
+               target="_blank" rel="noopener">
+                ENQUIRE ON WHATSAPP →
+            </a>
         </div>
     </article>
 
-    <!-- 04 -->
+    <!-- 04 Smart Drawer Organisers -->
     <article class="storage-card reverse reveal">
         <div class="storage-image">
-            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1400"
-                 alt="Kitchen drawer organiser design" loading="lazy">
+            <img
+                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1400"
+                alt="Kitchen drawer organiser design"
+                loading="lazy">
         </div>
+
         <div class="storage-info">
             <span class="storage-number">04 / 06</span>
             <span class="storage-label">Organiser Collection</span>
             <h2>Smart Drawer Organisers</h2>
             <div class="storage-line"></div>
-            <p>Keep utensils and kitchen accessories neatly arranged with practical drawer organisation solutions.</p>
-            <a class="storage-enquire" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20smart%20drawer%20organisers." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+
+            <p>
+                Keep utensils and kitchen accessories neatly arranged
+                with practical drawer organisation solutions.
+            </p>
+
+            <a class="storage-enquire"
+               href="https://wa.me/917875908260?text=I%20am%20interested%20in%20smart%20drawer%20organisers."
+               target="_blank" rel="noopener">
+                ENQUIRE ON WHATSAPP →
+            </a>
         </div>
     </article>
 
-    <!-- 05 -->
+    <!-- 05 Corner Storage Solutions -->
     <article class="storage-card reveal">
         <div class="storage-image">
-            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400"
-                 alt="Kitchen corner storage solution" loading="lazy">
+            <img
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400"
+                alt="Kitchen corner storage solution"
+                loading="lazy">
         </div>
+
         <div class="storage-info">
             <span class="storage-number">05 / 06</span>
             <span class="storage-label">Space Saving Collection</span>
             <h2>Corner Storage Solutions</h2>
             <div class="storage-line"></div>
-            <p>Turn unused kitchen corners into useful storage spaces with thoughtfully planned solutions.</p>
-            <a class="storage-enquire" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20corner%20storage%20solutions." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+
+            <p>
+                Turn unused kitchen corners into useful storage
+                spaces with thoughtfully planned solutions.
+            </p>
+
+            <a class="storage-enquire"
+               href="https://wa.me/917875908260?text=I%20am%20interested%20in%20corner%20storage%20solutions."
+               target="_blank" rel="noopener">
+                ENQUIRE ON WHATSAPP →
+            </a>
         </div>
     </article>
 
-    <!-- 06 -->
+    <!-- 06 Complete Kitchen Storage -->
     <article class="storage-card reverse reveal">
         <div class="storage-image">
-            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1400"
-                 alt="Complete premium kitchen storage interior" loading="lazy">
+            <img
+                src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1400"
+                alt="Complete premium kitchen storage interior"
+                loading="lazy">
         </div>
+
         <div class="storage-info">
             <span class="storage-number">06 / 06</span>
             <span class="storage-label">Signature Collection</span>
             <h2>Complete Kitchen Storage</h2>
             <div class="storage-line"></div>
-            <p>A coordinated storage concept combining cabinets, pantry units and practical organisers for modern homes.</p>
-            <a class="storage-enquire" href="https://wa.me/917875908260?text=I%20am%20interested%20in%20complete%20kitchen%20storage." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP →</a>
+
+            <p>
+                A coordinated storage concept combining cabinets,
+                pantry units and practical organisers for modern homes.
+            </p>
+
+            <a class="storage-enquire"
+               href="https://wa.me/917875908260?text=I%20am%20interested%20in%20complete%20kitchen%20storage."
+               target="_blank" rel="noopener">
+                ENQUIRE ON WHATSAPP →
+            </a>
         </div>
     </article>
 
 </main>
 
 <div class="storage-back">
-    <a href="index.html#kitchen-gallery" class="btn">BACK TO KITCHEN COLLECTIONS</a>
+    <a href="index.html#kitchen-gallery">
+        ← BACK TO KITCHEN COLLECTIONS
+    </a>
 </div>
 
 <footer>
